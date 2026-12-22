@@ -44,7 +44,9 @@
   </nav>
   <div class="nav-actions">
     <button class="kbd-btn" id="openPalette" aria-label="Open command palette">⌘ K</button>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="icon-btn lang-btn" id="langBtn" aria-label="Switch language">AZ</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
 
@@ -56,7 +58,7 @@
     <p class="eyebrow reveal"><span class="dot"></span> Baku, Azerbaijan · Software Engineer at Eigen Caspian</p>
     <h1 class="reveal">Shamkhal<br /><span class="grad">Huseynzade</span></h1>
     <p class="role reveal"><span id="typed"></span><span class="caret">|</span></p>
-    <p class="lead reveal">Full-stack engineer who ships production-grade web platforms, fast APIs and clean database designs — with an <strong>ICPC Global quarterfinalist's</strong> obsession for algorithms.</p>
+    <p data-h class="lead reveal">Full-stack engineer who ships production-grade web platforms, fast APIs and clean database designs — with an <strong>ICPC Global quarterfinalist's</strong> obsession for algorithms.</p>
     <div class="cta reveal">
       <a class="btn primary" href="#projects">View my work</a>
       <a class="btn" href="#contact">Get in touch</a>
@@ -86,8 +88,8 @@
     <h2 class="section-title reveal"><small>01</small> About</h2>
     <div class="about-grid">
       <div class="reveal">
-        <p class="big">I design and build the whole stack — from relational schemas in <b>PostgreSQL/Prisma</b> to responsive <b>React / Next.js</b> interfaces — and care about how the pieces fit together.</p>
-        <p class="muted">Versatile engineer with strong expertise in full-stack systems architecture, high-performance API engineering and modern web platforms. Proven track record delivering production-grade applications, micro-services and enterprise web solutions. Computer Science background from ADA University, including an exchange semester at <b>Vilnius University</b> in Lithuania (Feb – Jul 2024). Passionate about building software that solves real problems.</p>
+        <p data-h class="big">I design and build the whole stack — from relational schemas in <b>PostgreSQL/Prisma</b> to responsive <b>React / Next.js</b> interfaces — and care about how the pieces fit together.</p>
+        <p data-h class="muted">Versatile engineer with strong expertise in full-stack systems architecture, high-performance API engineering and modern web platforms. Proven track record delivering production-grade applications, micro-services and enterprise web solutions. Computer Science background from ADA University, including an exchange semester at <b>Vilnius University</b> in Lithuania (Feb – Jul 2024). Passionate about building software that solves real problems.</p>
       </div>
       <div class="stats reveal">
         <div class="stat"><b data-count="5">0</b><span>Companies &amp; clients served</span></div>
@@ -107,7 +109,7 @@
     </div>
 
     <div class="skills reveal">
-      <div class="skill-group"><h4>Languages</h4><div class="chips"><span>Python</span><span>TypeScript</span><span>SQL (basic)</span><span>JavaScript ES6+</span></div></div>
+      <div class="skill-group"><h4>Programming languages</h4><div class="chips"><span>Python</span><span>TypeScript</span><span>SQL (basic)</span><span>JavaScript ES6+</span></div></div>
       <div class="skill-group"><h4>Frameworks</h4><div class="chips"><span>React.js</span><span>Next.js</span><span>Node.js</span><span>Tailwind CSS</span></div></div>
       <div class="skill-group"><h4>Data &amp; APIs</h4><div class="chips"><span>Prisma ORM</span><span>PostgreSQL</span><span>REST APIs</span><span>Firebase</span></div></div>
       <div class="skill-group"><h4>Tools &amp; DevOps</h4><div class="chips"><span>Docker</span><span>Git / GitHub</span><span>Linux Shell</span><span>Vercel</span><span>CI/CD</span></div></div>
@@ -123,7 +125,7 @@
       <article class="tl reveal">
         <div class="tl-meta">Sep 2026 – Present</div>
         <div class="tl-body">
-          <h3>Software Engineer · Current <em>Eigen Caspian Ltd.</em></h3>
+          <h3 data-h>Software Engineer · Current <em>Eigen Caspian Ltd.</em></h3>
           <ul>
             <li>Engineered responsive enterprise web applications, integrating complex RESTful APIs and optimizing client-server data serialization.</li>
             <li>Architected scalable state management and seamless integration layers between frontend and backend services.</li>
@@ -134,7 +136,7 @@
       <article class="tl reveal">
         <div class="tl-meta">2025 – 2026</div>
         <div class="tl-body">
-          <h3>Web Developer <em>NovaLingua</em></h3>
+          <h3 data-h>Web Developer <em>NovaLingua</em></h3>
           <ul>
             <li>Developing the web platform for an AI-powered IELTS testing system used by language courses across Azerbaijan.</li>
             <li>Built responsive, dynamic interfaces with Next.js (TypeScript) and Tailwind CSS so users can take tests online and view AI-generated results.</li>
@@ -145,7 +147,7 @@
       <article class="tl reveal">
         <div class="tl-meta">2024 – 2025</div>
         <div class="tl-body">
-          <h3>Full-Stack Developer · Freelance <em>ADA Law Society</em></h3>
+          <h3 data-h>Full-Stack Developer · Freelance <em>ADA Law Society</em></h3>
           <ul>
             <li>Designed and built a full-stack platform with an admin dashboard for managing blogs, news and team members.</li>
             <li>Next.js (server components + API routes) with Prisma for database operations; fully deployed on Vercel and used by the student organization.</li>
@@ -155,21 +157,21 @@
       <article class="tl reveal">
         <div class="tl-meta">05 / 2025</div>
         <div class="tl-body">
-          <h3>Full-Stack Developer · Freelance <em>AFTL Shipping</em></h3>
+          <h3 data-h>Full-Stack Developer · Freelance <em>AFTL Shipping</em></h3>
           <ul><li>Designed and developed the company's commercial website with Next.js and Tailwind CSS.</li><li>Built dynamic UI components, animations and responsive layouts for a production site serving global maritime chartering.</li></ul>
         </div>
       </article>
       <article class="tl reveal">
         <div class="tl-meta">Summer 2023</div>
         <div class="tl-body">
-          <h3>Frontend Developer · Freelance <em>MenyuAZ</em></h3>
+          <h3 data-h>Frontend Developer · Freelance <em>MenyuAZ</em></h3>
           <ul><li>Built the frontend of a QR-based digital menu system used in local restaurants, with React.js and real-time Firebase data.</li><li>Implemented custom link generation per restaurant for unique menu endpoints and simpler onboarding; worked with a backend developer on APIs and deployment.</li></ul>
         </div>
       </article>
       <article class="tl reveal">
         <div class="tl-meta">Jun – Sep 2025</div>
         <div class="tl-body">
-          <h3>Work &amp; Travel USA <em>Silverbay YMCA, New York</em></h3>
+          <h3 data-h>Work &amp; Travel USA <em>Silverbay YMCA, New York</em></h3>
           <ul><li>Worked in a multicultural environment in New York, strengthening teamwork and communication skills.</li></ul>
         </div>
       </article>
@@ -322,13 +324,13 @@
       <div>
         <h4>Education</h4>
         <h3>B.S. in Computer Science</h3>
-        <p>ADA University · <b>Exchange program at Vilnius University</b>, Lithuania · Feb – Jul 2024</p>
+        <p data-h>ADA University · <b>Exchange program at Vilnius University</b>, Lithuania · Feb – Jul 2024</p>
         <p class="muted">Data Structures, Algorithms, Databases, Networks, Software Engineering</p>
       </div>
       <div>
         <h4>Languages</h4>
-        <p><b>Azerbaijani</b> — Native</p>
-        <p><b>English</b> — C1 (Proficient)</p>
+        <p data-h><b>Azerbaijani</b> — Native</p>
+        <p data-h><b>English</b> — C1 (Proficient)</p>
       </div>
     </div>
   </div>
@@ -360,6 +362,7 @@
   </div>
 </div>
 
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
