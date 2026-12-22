@@ -277,6 +277,7 @@
     ['Toggle theme', toggleTheme, 'action'],
     ['Download CV', () => $('a[download]').click(), 'action'],
     ['Send email', () => location.href = 'mailto:huseynzada.shamkhal@gmail.com', 'action'],
+    ['Open GitHub', () => open('https://github.com/Shuseynzada', '_blank'), 'action'],
     ['Open LinkedIn', () => open('https://linkedin.com/in/samxal-huseynzada', '_blank'), 'action'],
   ];
   let shown = [], sel = 0;

@@ -21,8 +21,6 @@ window.AZ = {
  "Right now": "Hazırda",
  "Working": "İşləyirəm",
  "Software Engineer at Eigen Caspian — enterprise web apps & REST integration": "Eigen Caspian-da proqram mühəndisi — korporativ veb tətbiqlər və REST inteqrasiyası",
- "Building": "Qururam",
- "NovaLingua's AI-powered IELTS web platform": "NovaLingua-nın süni intellektlə işləyən IELTS veb platforması",
  "Practicing": "Məşq edirəm",
  "Algorithms & data structures for the next ICPC season": "Növbəti ICPC mövsümü üçün alqoritmlər və verilənlər strukturları",
  "Programming languages": "Proqramlaşdırma dilləri",
@@ -43,7 +41,6 @@ window.AZ = {
  "Architected scalable state management and seamless integration layers between frontend and backend services.": "Frontend və backend servisləri arasında miqyaslana bilən state idarəetməsi və problemsiz inteqrasiya qatları layihələndirmişəm.",
  "Collaborated on system design, database schema reviews, CI/CD pipelines and agile peer code reviews.": "Sistem dizaynı, verilənlər bazası sxemlərinin yoxlanması, CI/CD pipeline-ları və agile kod rəylərində komanda ilə əməkdaşlıq etmişəm.",
  "Web Developer <em>NovaLingua</em>": "Veb developer <em>NovaLingua</em>",
- "Developing the web platform for an AI-powered IELTS testing system used by language courses across Azerbaijan.": "Azərbaycan üzrə dil kurslarının istifadə etdiyi, süni intellektlə işləyən IELTS test sisteminin veb platformasını hazırlayıram.",
  "Built responsive, dynamic interfaces with Next.js (TypeScript) and Tailwind CSS so users can take tests online and view AI-generated results.": "İstifadəçilərin onlayn test verə və süni intellektin hazırladığı nəticələri görə bilməsi üçün Next.js (TypeScript) və Tailwind CSS ilə adaptiv, dinamik interfeyslər qurmuşam.",
  "Integrated the mobile app's existing backend APIs into the web app, handling state management and user flows.": "Mobil tətbiqin mövcud backend API-lərini veb tətbiqə inteqrasiya etmiş, state idarəetməsi və istifadəçi axınlarını həll etmişəm.",
  "Full-Stack Developer · Freelance <em>ADA Law Society</em>": "Full-Stack Developer · Frilanser <em>ADA Law Society</em>",
@@ -100,7 +97,6 @@ window.AZ = {
  "Production work & going abroad": "Production işi və xaricdə təcrübə",
  "Launched AFTL Shipping and joined NovaLingua. Spent the summer in New York on Work & Travel USA at Silverbay YMCA.": "AFTL Shipping saytını işə saldım və NovaLingua-ya qoşuldum. Yayı Nyu-Yorkda, Silverbay YMCA-da Work & Travel USA proqramı ilə keçirdim.",
  "PASHA Hackathon · 3rd place": "PASHA Hackathon · 3-cü yer",
- "Won 3rd place in Baku with a digital store-mapping solution, while building the NovaLingua web platform.": "NovaLingua veb platformasını qurarkən Bakıda rəqəmsal mağaza xəritələmə həlli ilə 3-cü yeri qazandım.",
  "Joined Eigen Caspian": "Eigen Caspian-a qoşuldum",
  "Started as a Software Engineer on enterprise web applications — REST integration, state management, CI/CD and code reviews.": "Korporativ veb tətbiqlər üzrə proqram mühəndisi kimi başladım — REST inteqrasiyası, state idarəetməsi, CI/CD və kod rəyləri.",
  "Next": "Növbəti",
@@ -136,5 +132,8 @@ window.AZ = {
  "run": "icra",
  "Jump to… or run a command": "Keç… və ya əmr icra et",
  "Algorithms": "Alqoritmlər",
- "Data Structures": "Verilənlər strukturları"
+ "Data Structures": "Verilənlər strukturları",
+ "Developed the web platform for an AI-powered IELTS testing system used by language courses across Azerbaijan.": "Azərbaycan üzrə dil kurslarının istifadə etdiyi, süni intellektlə işləyən IELTS test sisteminin veb platformasını hazırlamışam.",
+ "Open GitHub": "GitHub-u aç",
+ "Won 3rd place in Baku with a digital store-mapping solution, while working on the NovaLingua web platform.": "NovaLingua veb platforması üzərində işləyərkən Bakıda rəqəmsal mağaza xəritələmə həlli ilə 3-cü yeri qazandım."
 };
