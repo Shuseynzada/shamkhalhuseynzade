@@ -17,6 +17,13 @@
   };
   $('#themeBtn').onclick = toggleTheme;
 
+  /* mobile menu */
+  const navEl = $('#nav'), menuBtn = $('#menuBtn');
+  const setMenu = o => { navEl.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o); };
+  menuBtn.onclick = () => setMenu(!navEl.classList.contains('open'));
+  $$('.nav nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('scroll', () => navEl.classList.contains('open') && setMenu(false), { passive: true });
+
   /* progress + nav + roadmap fill */
   const road = $('#road'), fill = $('#roadFill');
   const links = $$('.nav nav a');
