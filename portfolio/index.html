@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shamkhal Huseynzade — Software Engineer</title>
+<meta name="description" content="Portfolio of Shamkhal Huseynzade — full-stack software engineer, ICPC Global 2024 quarterfinalist, based in Baku." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<meta property="og:title" content="Shamkhal Huseynzade — Software Engineer" />
+<meta property="og:description" content="Full-stack engineer · ICPC Global 2024 quarterfinalist · PASHA Hackathon 2026 3rd place." />
+<meta property="og:image" content="photo.png" />
+<meta name="theme-color" content="#07080c" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230b0d12'/><text x='32' y='43' font-size='30' font-family='monospace' font-weight='700' text-anchor='middle' fill='%237c9cff'>SH</text></svg>" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="glow" id="glow"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo">sh<span>.</span></a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#cp">Competitive</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="kbd-btn" id="openPalette" aria-label="Open command palette">⌘ K</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+   <div class="hero-text">
+    <p class="eyebrow reveal"><span class="dot"></span> Baku, Azerbaijan · Software Engineer at Eigen Caspian</p>
+    <h1 class="reveal">Shamkhal<br /><span class="grad">Huseynzade</span></h1>
+    <p class="role reveal"><span id="typed"></span><span class="caret">|</span></p>
+    <p class="lead reveal">Full-stack engineer who ships production-grade web platforms, fast APIs and clean database designs — with an <strong>ICPC Global quarterfinalist's</strong> obsession for algorithms.</p>
+    <div class="cta reveal">
+      <a class="btn primary" href="#projects">View my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="Shamkhal_Huseynzade_CV.pdf" download>Download CV ↓</a>
+    </div>
+    <div class="terminal reveal" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i><span>~/shamkhal</span></div>
+      <pre id="term"></pre>
+    </div>
+   </div>
+   <figure class="portrait reveal" id="portrait">
+     <img src="photo.png" alt="Portrait of Shamkhal Huseynzade" width="520" height="520" />
+     <figcaption><span class="dot"></span> Baku · UTC+4 · <b id="clock">--:--</b></figcaption>
+   </figure>
+  </div>
+  <a href="#about" class="scroll-hint">scroll</a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>React</span><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>Prisma</span><span>PostgreSQL</span><span>Tailwind CSS</span><span>Firebase</span><span>Python</span><span>REST APIs</span><span>Vercel</span><span>Git</span><span>Algorithms</span><span>Data Structures</span>
+  <span>React</span><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>Prisma</span><span>PostgreSQL</span><span>Tailwind CSS</span><span>Firebase</span><span>Python</span><span>REST APIs</span><span>Vercel</span><span>Git</span><span>Algorithms</span><span>Data Structures</span>
+</div></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <h2 class="section-title reveal"><small>01</small> About</h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="big">I design and build the whole stack — from relational schemas in <b>PostgreSQL/Prisma</b> to responsive <b>React / Next.js</b> interfaces — and care about how the pieces fit together.</p>
+        <p class="muted">Versatile engineer with strong expertise in full-stack systems architecture, high-performance API engineering and modern web platforms. Proven track record delivering production-grade applications, micro-services and enterprise web solutions. Computer Science background from ADA University, including an exchange semester at <b>Vilnius University</b> in Lithuania (Feb – Jul 2024). Passionate about building software that solves real problems.</p>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><b data-count="5">0</b><span>Companies &amp; clients served</span></div>
+        <div class="stat"><b data-count="2024">0</b><span>ICPC Global quarterfinalist</span></div>
+        <div class="stat"><b data-count="3">0</b><span>Hackathon / contest placements</span></div>
+        <div class="stat"><b data-count="2">0</b><span>Countries studied &amp; worked abroad: Lithuania, USA</span></div>
+      </div>
+    </div>
+
+    <div class="now reveal">
+      <h4><span class="dot"></span> Right now</h4>
+      <div class="now-grid">
+        <div><b>Working</b><span>Software Engineer at Eigen Caspian — enterprise web apps &amp; REST integration</span></div>
+        <div><b>Building</b><span>NovaLingua's AI-powered IELTS web platform</span></div>
+        <div><b>Practicing</b><span>Algorithms &amp; data structures for the next ICPC season</span></div>
+      </div>
+    </div>
+
+    <div class="skills reveal">
+      <div class="skill-group"><h4>Languages</h4><div class="chips"><span>Python</span><span>TypeScript</span><span>SQL (basic)</span><span>JavaScript ES6+</span></div></div>
+      <div class="skill-group"><h4>Frameworks</h4><div class="chips"><span>React.js</span><span>Next.js</span><span>Node.js</span><span>Tailwind CSS</span></div></div>
+      <div class="skill-group"><h4>Data &amp; APIs</h4><div class="chips"><span>Prisma ORM</span><span>PostgreSQL</span><span>REST APIs</span><span>Firebase</span></div></div>
+      <div class="skill-group"><h4>Tools &amp; DevOps</h4><div class="chips"><span>Docker</span><span>Git / GitHub</span><span>Linux Shell</span><span>Vercel</span><span>CI/CD</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <h2 class="section-title reveal"><small>02</small> Experience</h2>
+    <div class="timeline">
+      <article class="tl reveal">
+        <div class="tl-meta">Sep 2026 – Present</div>
+        <div class="tl-body">
+          <h3>Software Engineer · Current <em>Eigen Caspian Ltd.</em></h3>
+          <ul>
+            <li>Engineered responsive enterprise web applications, integrating complex RESTful APIs and optimizing client-server data serialization.</li>
+            <li>Architected scalable state management and seamless integration layers between frontend and backend services.</li>
+            <li>Collaborated on system design, database schema reviews, CI/CD pipelines and agile peer code reviews.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="tl reveal">
+        <div class="tl-meta">2025 – 2026</div>
+        <div class="tl-body">
+          <h3>Web Developer <em>NovaLingua</em></h3>
+          <ul>
+            <li>Developing the web platform for an AI-powered IELTS testing system used by language courses across Azerbaijan.</li>
+            <li>Built responsive, dynamic interfaces with Next.js (TypeScript) and Tailwind CSS so users can take tests online and view AI-generated results.</li>
+            <li>Integrated the mobile app's existing backend APIs into the web app, handling state management and user flows.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="tl reveal">
+        <div class="tl-meta">2024 – 2025</div>
+        <div class="tl-body">
+          <h3>Full-Stack Developer · Freelance <em>ADA Law Society</em></h3>
+          <ul>
+            <li>Designed and built a full-stack platform with an admin dashboard for managing blogs, news and team members.</li>
+            <li>Next.js (server components + API routes) with Prisma for database operations; fully deployed on Vercel and used by the student organization.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="tl reveal">
+        <div class="tl-meta">05 / 2025</div>
+        <div class="tl-body">
+          <h3>Full-Stack Developer · Freelance <em>AFTL Shipping</em></h3>
+          <ul><li>Designed and developed the company's commercial website with Next.js and Tailwind CSS.</li><li>Built dynamic UI components, animations and responsive layouts for a production site serving global maritime chartering.</li></ul>
+        </div>
+      </article>
+      <article class="tl reveal">
+        <div class="tl-meta">Summer 2023</div>
+        <div class="tl-body">
+          <h3>Frontend Developer · Freelance <em>MenyuAZ</em></h3>
+          <ul><li>Built the frontend of a QR-based digital menu system used in local restaurants, with React.js and real-time Firebase data.</li><li>Implemented custom link generation per restaurant for unique menu endpoints and simpler onboarding; worked with a backend developer on APIs and deployment.</li></ul>
+        </div>
+      </article>
+      <article class="tl reveal">
+        <div class="tl-meta">Jun – Sep 2025</div>
+        <div class="tl-body">
+          <h3>Work &amp; Travel USA <em>Silverbay YMCA, New York</em></h3>
+          <ul><li>Worked in a multicultural environment in New York, strengthening teamwork and communication skills.</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <h2 class="section-title reveal"><small>03</small> Selected work</h2>
+    <div class="cards">
+      <article class="card reveal wide">
+        <span class="tag">🏆 3rd place · PASHA Hackathon · 17 May 2026</span>
+        <h3>Dynamic Store Mapping &amp; Routing Engine</h3>
+        <p>A digital store-mapping solution that helps customers locate products in physical stores — backend logic and routing algorithms under hackathon time pressure. The same graph-search thinking you can play with in the visualizer below.</p>
+        <div class="chips"><span>Algorithms</span><span>Graphs</span><span>Backend</span></div>
+      </article>
+      <article class="card reveal">
+        <span class="tag">AI · Production</span>
+        <h3>NovaLingua</h3>
+        <p>Web platform for an AI-powered IELTS testing system used by language courses across Azerbaijan. Next.js, TypeScript, Tailwind.</p>
+        <div class="chips"><span>Next.js</span><span>TypeScript</span><span>AI results</span></div>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Next.js · Vercel</span>
+        <h3>ADA Law Society</h3>
+        <p>Full-stack platform with an admin dashboard for blogs, news and team members. Deployed on Vercel.</p>
+        <div class="chips"><span>Next.js</span><span>Prisma</span><span>PostgreSQL</span></div>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Commercial</span>
+        <h3>AFTL Shipping</h3>
+        <p>Commercial website for a global maritime chartering company, with animations and responsive layouts.</p>
+        <div class="chips"><span>Next.js</span><span>Tailwind</span></div>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Firebase</span>
+        <h3>MenyuAZ</h3>
+        <p>QR-based digital menus for local restaurants: scan a table code, get a responsive menu with real-time Firebase data.</p>
+        <div class="chips"><span>Firebase</span><span>QR</span><span>Routing</span></div>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Enterprise</span>
+        <h3>Eigen Caspian Platforms</h3>
+        <p>Responsive enterprise web apps with scalable state management and optimized REST data flow.</p>
+        <div class="chips"><span>REST</span><span>State</span><span>CI/CD</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITIVE PROGRAMMING -->
+<section id="cp">
+  <div class="wrap">
+    <h2 class="section-title reveal"><small>04</small> Competitive programming</h2>
+    <div class="cp-grid">
+      <div class="achv reveal">
+        <div class="medal">QF</div>
+        <div><h3>ICPC Global — Quarterfinalist</h3><p>Dec 2024 · Solved complex algorithmic problems under time pressure in a team of three at the Quarterfinals in Georgia.</p></div>
+      </div>
+      <div class="achv reveal">
+        <div class="medal">3rd</div>
+        <div><h3>PASHA Hackathon</h3><p>May 2026 · 3rd place in Baku with a digital store-mapping solution for finding products in physical stores.</p></div>
+      </div>
+      <div class="achv reveal">
+        <div class="medal">F</div>
+        <div><h3>PASHA CUP V — Finalist</h3><p>Jun 2023 · Competitive programming tournament on data structures, algorithms and problem solving.</p></div>
+      </div>
+    </div>
+
+    <div class="viz reveal">
+      <div class="viz-head">
+        <div>
+          <h3>Pathfinding playground</h3>
+          <p class="muted">Draw walls (click &amp; drag), then watch a search algorithm explore the grid.</p>
+        </div>
+        <div class="viz-controls">
+          <select id="algo" aria-label="Algorithm">
+            <option value="dijkstra">Dijkstra</option>
+            <option value="astar">A*</option>
+            <option value="bfs">BFS</option>
+          </select>
+          <button class="btn small primary" id="runViz">Run ▶</button>
+          <button class="btn small" id="maze">Random walls</button>
+          <button class="btn small ghost" id="clearViz">Clear</button>
+        </div>
+      </div>
+      <canvas id="grid" width="960" height="400"></canvas>
+      <p class="viz-stat" id="vizStat">Start ● top-left · Target ◆ bottom-right</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="wrap">
+    <h2 class="section-title reveal"><small>05</small> Roadmap</h2>
+    <p class="muted reveal sub">Where I've been, where I'm heading. Click a milestone to expand it.</p>
+    <div class="road" id="road">
+      <div class="road-line"><i id="roadFill"></i></div>
+      <div class="stop done reveal" tabindex="0">
+        <span class="node"></span><small>Summer 2023</small><h4>First freelance build</h4>
+        <p>Shipped the MenyuAZ frontend — QR menus for local restaurants on React and Firebase.</p>
+      </div>
+      <div class="stop done reveal" tabindex="0">
+        <span class="node"></span><small>Jun 2023</small><h4>PASHA CUP V finalist</h4>
+        <p>PASHA CUP V finalist. Built a strong base in data structures &amp; algorithms.</p>
+      </div>
+      <div class="stop done reveal" tabindex="0">
+        <span class="node"></span><small>Feb – Jul 2024</small><h4>Vilnius University, Lithuania</h4>
+        <p>Exchange semester from ADA University — studying Computer Science in a new country and academic setting.</p>
+      </div>
+      <div class="stop done reveal" tabindex="0">
+        <span class="node"></span><small>Dec 2024</small><h4>ICPC Global quarterfinalist</h4>
+        <p>Competed with a team of three at the Quarterfinals in Georgia. Also shipped ADA Law Society's full-stack platform (2024–25).</p>
+      </div>
+      <div class="stop done reveal" tabindex="0">
+        <span class="node"></span><small>2025</small><h4>Production work &amp; going abroad</h4>
+        <p>Launched AFTL Shipping and joined NovaLingua. Spent the summer in New York on Work &amp; Travel USA at Silverbay YMCA.</p>
+      </div>
+      <div class="stop done reveal" tabindex="0">
+        <span class="node"></span><small>May 2026</small><h4>PASHA Hackathon · 3rd place</h4>
+        <p>Won 3rd place in Baku with a digital store-mapping solution, while building the NovaLingua web platform.</p>
+      </div>
+      <div class="stop done reveal" tabindex="0">
+        <span class="node"></span><small>Sep 2026</small><h4>Joined Eigen Caspian</h4>
+        <p>Started as a Software Engineer on enterprise web applications — REST integration, state management, CI/CD and code reviews.</p>
+      </div>
+      <div class="stop next reveal" tabindex="0">
+        <span class="node"></span><small>Next</small><h4>Distributed systems &amp; scale</h4>
+        <p>Deepening backend architecture: micro-services, observability, caching and high-throughput API design.</p>
+      </div>
+      <div class="stop next reveal" tabindex="0">
+        <span class="node"></span><small>Next</small><h4>AI-native products</h4>
+        <p>Building more LLM-powered features end to end — evaluation, pipelines and great UX around them.</p>
+      </div>
+      <div class="stop next reveal" tabindex="0">
+        <span class="node"></span><small>Goal</small><h4>ICPC World Finals &amp; beyond</h4>
+        <p>Keep competing, keep mentoring, and keep shipping software people rely on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <div class="edu reveal">
+      <div>
+        <h4>Education</h4>
+        <h3>B.S. in Computer Science</h3>
+        <p>ADA University · <b>Exchange program at Vilnius University</b>, Lithuania · Feb – Jul 2024</p>
+        <p class="muted">Data Structures, Algorithms, Databases, Networks, Software Engineering</p>
+      </div>
+      <div>
+        <h4>Languages</h4>
+        <p><b>Azerbaijani</b> — Native</p>
+        <p><b>English</b> — C1 (Proficient)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <h2>Let's build something <span class="grad">great</span>.</h2>
+      <p class="muted">Open to full-stack and backend roles, freelance projects and interesting problems.</p>
+      <div class="cta center">
+        <a class="btn primary" href="mailto:huseynzada.shamkhal@gmail.com">huseynzada.shamkhal@gmail.com</a>
+        <a class="btn" href="https://linkedin.com/in/samxal-huseynzada" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="tel:+994507223539">+994 50 722 35 39</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Shamkhal Huseynzade · Baku · Press <kbd>⌘/Ctrl K</kbd> for the command palette</div></footer>
+
+<!-- Command palette -->
+<div class="palette" id="palette" hidden>
+  <div class="pal-box" role="dialog" aria-label="Command palette">
+    <input id="palInput" placeholder="Jump to… or run a command" autocomplete="off" />
+    <ul id="palList"></ul>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
