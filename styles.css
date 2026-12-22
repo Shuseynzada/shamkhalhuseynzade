@@ -78,12 +78,12 @@ h1{font:700 clamp(48px,9vw,112px)/.98 'Space Grotesk';letter-spacing:-.04em;marg
 .chips span:hover{border-color:var(--a);color:var(--a);transform:translateY(-1px)}
 
 /* timeline */
-.timeline{position:relative}
-.timeline::before{content:"";position:absolute;left:160px;top:8px;bottom:8px;width:2px;transform:translateX(-50%);background:linear-gradient(var(--a),var(--b),transparent)}
-.tl{display:grid;grid-template-columns:140px 1fr;gap:40px;margin-bottom:38px;position:relative}
-.tl::after{content:"";position:absolute;left:160px;top:9px;width:13px;height:13px;transform:translateX(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--a);transition:.3s}
+.timeline{position:relative;--dx:170px}
+.timeline::before{content:"";position:absolute;left:var(--dx);top:8px;bottom:8px;width:2px;transform:translateX(-50%);background:linear-gradient(var(--a),var(--b),transparent)}
+.tl{display:grid;grid-template-columns:150px 1fr;gap:40px;margin-bottom:38px;position:relative}
+.tl::after{content:"";position:absolute;left:var(--dx);top:9px;width:13px;height:13px;transform:translateX(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--a);transition:.3s}
 .tl:hover::after{background:var(--a);box-shadow:0 0 18px var(--a)}
-.tl-meta{font:13px 'JetBrains Mono';color:var(--muted);padding-top:3px;text-align:right}
+.tl-meta{font:13px 'JetBrains Mono';color:var(--muted);padding-top:3px;text-align:right;white-space:nowrap}
 .tl-body{padding:22px 24px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);transition:.3s}
 .tl:hover .tl-body{border-color:color-mix(in srgb,var(--a) 50%,var(--line));transform:translateX(4px)}
 .tl h3{font:600 20px 'Space Grotesk';margin-bottom:10px}.tl h3 em{font-style:normal;color:var(--a);margin-left:6px}.tl h3 em::before{content:"— ";color:var(--muted)}
@@ -155,8 +155,11 @@ kbd{border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:va
   .nav nav{display:none}.nav{gap:14px}
   .about-grid,.cp-grid,.edu{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr 1fr}.card.wide{grid-column:span 2}
-  .timeline::before,.tl::after{display:none}
-  .tl{grid-template-columns:1fr;gap:8px}.tl-meta{text-align:left}
+  /* line on the left, dots on it, date above each card */
+  .timeline{--dx:7px}
+  .tl{grid-template-columns:minmax(0,1fr);gap:8px;padding-left:34px}
+  .tl::after{top:4px}
+  .tl-meta{text-align:left;padding-top:0}
 }
 @media(max-width:600px){.cards{grid-template-columns:1fr}.card.wide{grid-column:auto}section{padding:80px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -233,3 +236,16 @@ kbd{border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:va
 @media(max-width:380px){.skills{grid-template-columns:1fr}.eyebrow{font-size:10.5px}}
 .icon-btn svg{display:block;width:16px;height:16px}
 .kbd-btn,.icon-btn,.lang-btn{white-space:nowrap}
+
+/* UI text isn't meant to be selected (body copy, email and the terminal stay selectable) */
+h1,.logo,.nav,.eyebrow,.role,.section-title,.btn,.chips span,.tag,.stat,.tl-meta,.tl h3,.card h3,
+.medal,.achv h3,.stop,.kbd-btn,.icon-btn,.lang-btn,.marquee,.skill-group h4,.now h4,.now-grid b,
+.viz-head h3,.edu h4,.edu h3,.scroll-hint,.portrait,footer,.palette li,.contact h2,.progress{
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;user-drag:none}
+button,.btn,a{-webkit-tap-highlight-color:transparent}
+
+/* menu icon: hamburger <-> close */
+.menu-btn .m-close{display:none}
+.menu-btn[aria-expanded="true"] .m-open{display:none}
+.menu-btn[aria-expanded="true"] .m-close{display:block}

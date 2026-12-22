@@ -46,7 +46,7 @@
     <button class="kbd-btn" id="openPalette" aria-label="Open command palette">⌘ K</button>
     <button class="icon-btn lang-btn" id="langBtn" aria-label="Switch language">AZ</button>
     <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
-    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="m-open" d="M4 7h16M4 12h16M4 17h16"/><path class="m-close" d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </header>
 
@@ -70,7 +70,7 @@
     </div>
    </div>
    <figure class="portrait reveal" id="portrait">
-     <img src="photo.jpg" alt="Portrait of Shamkhal Huseynzade" width="520" height="520" />
+     <img draggable="false" src="photo.jpg" alt="Portrait of Shamkhal Huseynzade" width="520" height="520" />
      <figcaption><span class="dot"></span> Baku · UTC+4 · <b id="clock">--:--</b></figcaption>
    </figure>
   </div>
@@ -103,7 +103,6 @@
       <h4><span class="dot"></span> Right now</h4>
       <div class="now-grid">
         <div><b>Working</b><span>Software Engineer at Eigen Caspian — enterprise web apps &amp; REST integration</span></div>
-        <div><b>Building</b><span>NovaLingua's AI-powered IELTS web platform</span></div>
         <div><b>Practicing</b><span>Algorithms &amp; data structures for the next ICPC season</span></div>
       </div>
     </div>
@@ -138,7 +137,7 @@
         <div class="tl-body">
           <h3 data-h>Web Developer <em>NovaLingua</em></h3>
           <ul>
-            <li>Developing the web platform for an AI-powered IELTS testing system used by language courses across Azerbaijan.</li>
+            <li>Developed the web platform for an AI-powered IELTS testing system used by language courses across Azerbaijan.</li>
             <li>Built responsive, dynamic interfaces with Next.js (TypeScript) and Tailwind CSS so users can take tests online and view AI-generated results.</li>
             <li>Integrated the mobile app's existing backend APIs into the web app, handling state management and user flows.</li>
           </ul>
@@ -295,7 +294,7 @@
       </div>
       <div class="stop done reveal" tabindex="0">
         <span class="node"></span><small>May 2026</small><h4>PASHA Hackathon · 3rd place</h4>
-        <p>Won 3rd place in Baku with a digital store-mapping solution, while building the NovaLingua web platform.</p>
+        <p>Won 3rd place in Baku with a digital store-mapping solution, while working on the NovaLingua web platform.</p>
       </div>
       <div class="stop done reveal" tabindex="0">
         <span class="node"></span><small>Sep 2026</small><h4>Joined Eigen Caspian</h4>
@@ -344,6 +343,7 @@
       <p class="muted">Open to full-stack and backend roles, freelance projects and interesting problems.</p>
       <div class="cta center">
         <a class="btn primary" href="mailto:huseynzada.shamkhal@gmail.com">huseynzada.shamkhal@gmail.com</a>
+        <a class="btn" href="https://github.com/Shuseynzada" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="btn" href="https://linkedin.com/in/samxal-huseynzada" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn" href="tel:+994507223539">+994 50 722 35 39</a>
       </div>
