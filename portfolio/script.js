@@ -63,19 +63,64 @@
   const tickClock = () => clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Baku', hour: '2-digit', minute: '2-digit' });
   tickClock(); setInterval(tickClock, 20000);
 
+  /* i18n (EN / AZ) */
+  const AZ = window.AZ || {};
+  const qLang = new URLSearchParams(location.search).get('lang');
+  let lang = (qLang === 'az' || qLang === 'en') ? qLang : (localStorage.getItem('lang') || (/^az/i.test(navigator.language) ? 'az' : 'en'));
+  const t = s => (lang === 'az' && AZ[s]) || s;
+  const norm = s => s.replace(/\s+/g, ' ').trim();
+  const textNodes = new Map();   // text node -> original (english) string
+  function collectTextNodes() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (/[A-Za-z]/.test(n.nodeValue) && !n.parentElement.closest('[data-h],pre,script,style,canvas,#typed,.caret,.palette'))
+        ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    while (w.nextNode()) if (!textNodes.has(w.currentNode)) textNodes.set(w.currentNode, w.currentNode.nodeValue);
+  }
+  const meta = { title: document.title, desc: $('meta[name="description"]').content };
+  function applyLang() {
+    collectTextNodes();
+    document.documentElement.lang = lang;
+    $$('[data-h]').forEach(el => {
+      if (!el._en) el._en = el.innerHTML;
+      const az = lang === 'az' && AZ[norm(el._en)];
+      el.innerHTML = az || el._en;
+    });
+    textNodes.forEach((orig, n) => {
+      const m = orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+      n.nodeValue = m[1] + t(norm(orig)) + m[3];
+    });
+    document.title = lang === 'az' ? 'Shamkhal Huseynzade — Proqram mühəndisi' : meta.title;
+    $('meta[name="description"]').content = lang === 'az'
+      ? 'Shamkhal Huseynzade — Bakıda full-stack proqram mühəndisi. ICPC Global 2024 1/4 finalçısı, PASHA Hackathon 2026 3-cü yer.' : meta.desc;
+    $('#langBtn').textContent = lang === 'az' ? 'EN' : 'AZ';
+    inp.placeholder = t('Jump to… or run a command');
+    $('#vizStat').textContent = vizMsg || t('Start ● top-left · Target ◆ bottom-right');
+    $('#runViz').textContent = t('Run ▶');
+    roleIdx = 0; ci = 0; del = false;
+    if (!pal.hidden) render();
+    if (location.search.includes('i18ndump')) {
+      const pre = document.createElement('pre'); pre.id = 'i18ndump';
+      pre.textContent = JSON.stringify([...new Set([...textNodes.values()].map(norm).concat($$('[data-h]').map(e => norm(e._en))))], null, 1);
+      document.body.appendChild(pre);
+    }
+  }
+  $('#langBtn').onclick = () => { lang = lang === 'az' ? 'en' : 'az'; localStorage.setItem('lang', lang); applyLang(); };
+  let vizMsg = '';
+
   /* typed role */
-  const roles = ['Software Engineer', 'Full-stack Developer', 'API & Database Architect', 'ICPC Quarterfinalist'];
-  let ri = 0, ci = 0, del = false;
+  const ROLES = { en: ['Software Engineer', 'Full-stack Developer', 'API & Database Architect', 'ICPC Quarterfinalist'],
+                  az: ['Proqram mühəndisi', 'Full-stack developer', 'API və verilənlər bazası memarı', 'ICPC 1/4 finalçısı'] };
+  let roleIdx = 0, ci = 0, del = false;
   const typed = $('#typed');
   (function tick() {
-    const w = roles[ri];
+    const w = ROLES[lang][roleIdx];
     typed.textContent = w.slice(0, ci += del ? -1 : 1);
     let t = del ? 35 : 75;
     if (!del && ci === w.length) { del = true; t = 1500; }
-    else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; t = 350; }
+    else if (del && ci === 0) { del = false; roleIdx = (roleIdx + 1) % ROLES[lang].length; t = 350; }
     setTimeout(tick, reduce ? 99999 : t);
   })();
-  if (reduce) typed.textContent = roles[0];
+  if (reduce) typed.textContent = ROLES[lang][0];
 
   /* hero terminal */
   const lines = [
@@ -172,7 +217,7 @@
   function reset(clearWalls) {
     running++; visited = new Map(); path = [];
     if (clearWalls) walls = new Set();
-    $('#vizStat').textContent = 'Start ● top-left · Target ◆ bottom-right';
+    vizMsg = ''; $('#vizStat').textContent = t('Start ● top-left · Target ◆ bottom-right');
   }
   $('#clearViz').onclick = () => { reset(true); drawGrid(); };
   $('#maze').onclick = () => {
@@ -206,9 +251,13 @@
     if (found) { let c = T; while (c) { path.unshift(c); c = prev.get(key(...c)); } }
     drawGrid();
     const ms = (performance.now() - t0).toFixed(0);
-    $('#vizStat').textContent = found
-      ? `${algo.toUpperCase()}: path length ${path.length - 1} · ${visited.size} cells explored · ${ms}ms`
-      : `${algo.toUpperCase()}: no path — the target is walled off (${visited.size} cells explored)`;
+    const A = algo.toUpperCase(), az = lang === 'az';
+    vizMsg = found
+      ? (az ? `${A}: yolun uzunluğu ${path.length - 1} · ${visited.size} xana araşdırıldı · ${ms}ms`
+            : `${A}: path length ${path.length - 1} · ${visited.size} cells explored · ${ms}ms`)
+      : (az ? `${A}: yol tapılmadı — hədəf divarlarla əhatə olunub (${visited.size} xana araşdırıldı)`
+            : `${A}: no path — the target is walled off (${visited.size} cells explored)`);
+    $('#vizStat').textContent = vizMsg;
   };
   g.roundRect || (CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); });
   drawGrid();
@@ -226,8 +275,8 @@
   let shown = [], sel = 0;
   function render() {
     const q = inp.value.toLowerCase();
-    shown = cmds.filter(c => c[0].toLowerCase().includes(q)); sel = Math.min(sel, Math.max(0, shown.length - 1));
-    list.innerHTML = shown.map((c, i) => `<li class="${i === sel ? 'sel' : ''}" data-i="${i}">${c[0]}<small>${typeof c[1] === 'string' ? 'jump' : 'run'}</small></li>`).join('');
+    shown = cmds.filter(c => t(c[0]).toLowerCase().includes(q)); sel = Math.min(sel, Math.max(0, shown.length - 1));
+    list.innerHTML = shown.map((c, i) => `<li class="${i === sel ? 'sel' : ''}" data-i="${i}">${t(c[0])}<small>${t(typeof c[1] === 'string' ? 'jump' : 'run')}</small></li>`).join('');
   }
   function run(i) {
     const c = shown[i]; if (!c) return; close();
@@ -247,4 +296,5 @@
     if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + shown.length) % shown.length; render(); }
     if (e.key === 'Enter') run(sel);
   });
+  applyLang();
 })();
