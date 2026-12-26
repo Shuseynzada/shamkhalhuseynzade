@@ -80,4 +80,10 @@ const speed = () => screen({deny:true, level:1, text:"Tısbağaları sevirsən. 
 const ask = () => screen({deny:true, level:2, text:"Tutaq ki, mənə. İlk görüşə nə deyirsən?",
   a:["Qəhvə ☕", () => yes("qəhvə ☕")], c:["Bulvarda gəzinti 🌊", () => yes("bulvarda gəzinti 🌊")], ghost:["Hələ yazışaq", later]});
 const yes = plan => screen({level:3, text:"Əla seçim. Günü də sən de, tısbağa hər günə hazırdır.",
-  wa:["Günü yazım 😌", "İlk görüşə razıyam: " + plan + (escapes ? " ('Yox' " + escapes + " dəfə qaçdı)" : "") + ". Gün: "], ghost:["Fikrimi d
+    wa:["Günü yazım 😌", "İlk görüşə razıyam: " + plan + (escapes ? " ('Yox' " + escapes + " dəfə qaçdı)" : "") + ". Gün: "], ghost:["Fikrimi dəyişdim", ask]});
+const later = () => screen({level:2, text:"Tamamilə olar. Tısbağa heç yerə tələsmir.",
+  wa:["Yazışaq 🐢", "Əvvəlcə yazışaq 🐢"], ghost:["Geri", ask]});
+start();
+</script>
+</body>
+</html>
