@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4e9e1">
+<title>Kiçik bir risk 🐢</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#f4e9e1;color:#2a1f1d;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:70px 22px 30px;-webkit-tap-highlight-color:transparent}
+.card{position:relative;width:100%;max-width:380px;background:#fffaf6;border-radius:28px;padding:38px 26px 26px;box-shadow:0 24px 60px #7a3b2a22}
+.turtle{position:absolute;top:-33px;right:30px;width:64px}
+h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:400;font-size:1.65rem;line-height:1.35;min-height:5.4em;display:flex;align-items:center}
+.belt{height:3px;width:44px;background:#2a1f1d;border-radius:2px;margin:14px 0 24px;transition:width .5s}
+button,a{position:relative;overflow:hidden;display:block;width:100%;font:600 1rem system-ui,sans-serif;text-align:center;text-decoration:none;border:0;border-radius:99px;padding:15px;cursor:pointer;letter-spacing:.01em;background:linear-gradient(135deg,#c96f5a,#8f3f4a);color:#fffaf6;box-shadow:0 10px 22px #8f3f4a40,inset 0 1px 0 #ffffff40;transition:transform .15s,box-shadow .15s}
+button:active,a:active{transform:scale(.97);box-shadow:0 4px 10px #8f3f4a40}
+button:focus-visible,a:focus-visible{outline:2px solid #5f8465;outline-offset:3px}
+#a:not([hidden])::after,#wa::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff38,transparent);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+#c{background:linear-gradient(135deg,#6f9474,#426249);box-shadow:0 10px 22px #42624940,inset 0 1px 0 #ffffff40}
+.ghost{margin-top:10px;background:#f6ebe3;color:#6b3a3c;box-shadow:inset 0 0 0 1px #8f3f4a26}
+.ghost:active{box-shadow:inset 0 0 0 1px #8f3f4a55}
+.no{width:auto;min-width:130px;margin:14px auto 0;padding:11px 26px;background:none;box-shadow:none;border:1px dashed #8f3f4a66;color:#8f3f4a;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+[hidden],.no[hidden]{display:none}
+.pop{animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.belt{transition:none}button::after,a::after{display:none}}
+</style>
+</head>
+<body>
+<div class="card">
+  <svg class="turtle" viewBox="0 0 64 36" aria-hidden="true">
+    <circle cx="51" cy="20" r="10" fill="#9dbb8b"/><rect x="10" y="25" width="9" height="10" rx="4" fill="#9dbb8b"/><rect x="32" y="25" width="9" height="10" rx="4" fill="#9dbb8b"/>
+    <path d="M4 30C6 10 16 3 26 3s20 7 22 27Z" fill="#5f8465"/>
+    <path d="M19 10h14l6 10-6 9H19l-6-9Z" fill="none" stroke="#46664c" stroke-width="2"/>
+    <circle id="eye" cx="54" cy="17" r="1.8" fill="#2a1f1d"/>
+    <path id="wink" d="M51 17q3 2.5 6 0" fill="none" stroke="#2a1f1d" stroke-width="1.6" stroke-linecap="round" opacity="0"/>
+    <path d="M50 24q4 3 8-1" fill="none" stroke="#2a1f1d" stroke-width="1.4" stroke-linecap="round"/>
+  </svg>
+  <h1 id="text" aria-live="polite"></h1>
+  <div class="belt" id="belt"></div>
+  <button id="a"></button>
+  <button id="c" style="margin-top:10px" hidden></button>
+  <a id="wa" target="_blank" rel="noopener" hidden></a>
+  <button id="b" class="ghost" hidden></button>
+  <button id="n" class="ghost no" hidden></button>
+</div>
+<script>
+const PHONE = "994507223539";
+const $ = id => document.getElementById(id);
+function say(t){ const h = $("text"); h.textContent = t; h.classList.remove("pop"); void h.offsetWidth; h.classList.add("pop"); }
+function wink(on){ $("wink").style.opacity = on ? 1 : 0; $("eye").style.opacity = on ? 0 : 1; }
+// "Yox" 3 dəfə qaçır, sonra dayanır ki, həqiqi cavab verilə bilsin
+const moves = [["Əminsən?",90,0,.6],["Bir də fikirləş",-95,8,.5],["Tutammazsan",70,-6,.4]];
+let tries = 0, escapes = 0;
+function no(){
+  const n = $("n");
+  if (tries < moves.length) {
+    const [label,x,y,scale] = moves[tries++]; escapes++;
+    n.textContent = label; n.style.transform = `translate(${x}px,${y}px) scale(${scale})`;
+  } else if (tries === moves.length) {
+    tries++; n.textContent = "Yaxşı, qaçmıram. Yox"; n.style.transform = "";
+  } else declined();
+}
+const declined = () => screen({level:0, text:"Anladım, problem yoxdur. Tısbağa inciməyib 🐢", ghost:["Əvvəldən", start]});
+function screen({text, level, a, c, ghost, wa, deny}){
+  tries = 0; $("n").hidden = !deny; $("n").textContent = "Yox"; $("n").style.transform = ""; $("n").onclick = no;
+  say(text); wink(!!wa);
+  $("belt").style.width = 44 + level * 40 + "px";
+  for (const [id, item] of [["a",a],["c",c],["b",ghost]]) {
+    $(id).hidden = !item;
+    if (item) { $(id).textContent = item[0]; $(id).onclick = item[1]; }
+  }
+  $("wa").hidden = !wa;
+  if (wa) { $("wa").textContent = wa[0]; $("wa").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(wa[1]); }
+}
+const start = () => screen({deny:true, level:0, text:"Sənə bir sualım var. Amma əvvəlcə söz ver, vurmayacaqsan.", a:["Söz verirəm… bəlkə", speed]});
+const speed = () => screen({deny:true, level:1, text:"Tısbağaları sevirsən. Bəs tısbağa sürəti ilə yaxınlaşanları?", a:["Baxır kimə", ask]});
+const ask = () => screen({deny:true, level:2, text:"Tutaq ki, mənə. İlk görüşə nə deyirsən?",
+  a:["Qəhvə ☕", () => yes("qəhvə ☕")], c:["Bulvarda gəzinti 🌊", () => yes("bulvarda gəzinti 🌊")], ghost:["Hələ yazışaq", later]});
+const yes = plan => screen({level:3, text:"Əla seçim. Günü də sən de, tısbağa hər günə hazırdır.",
+  wa:["Günü yazım 😌", "İlk görüşə razıyam: " + plan + (escapes ? " ('Yox' " + escapes + " dəfə qaçdı)" : "") + ". Gün: "], ghost:["Fikrimi d
